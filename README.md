@@ -2,7 +2,7 @@
 
 Sitio estático para **Toriku**, estudio fotográfico en Ciudad de México: cine, publicidad, foto de producto, moda,
 retrato corporativo y renta de foro. Es el **proyecto de prueba de Agent Ops**: los 15 agentes de
-`animations/agentes/` tienen un frente en este sitio y la vista en vivo muestra su avance.
+`Games & Films/Web/agentes/` tienen un frente en este sitio y la vista en vivo muestra su avance.
 
 Abrir `index.html` directo (funciona con `file://`) o servir la carpeta con cualquier servidor estático.
 
