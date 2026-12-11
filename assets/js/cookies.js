@@ -10,6 +10,12 @@
 (() => {
   'use strict';
   const COOKIE = 'toriku_cookies', DIAS = 180;
+  // Global Privacy Control (CCPA/CPRA y leyes estatales de EE. UU., 2026-12-11): la señal GPC equivale a «No vender ni compartir».
+  // Deja pedidos los anuncios NO personalizados antes de que cargue adsbygoogle.js (hoy AdSense está inactivo).
+  if (navigator.globalPrivacyControl === true || /(?:^|; )toriku_cookies=no(?:;|$)/.test(document.cookie)) { // GPC o «Decline»
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.adsbygoogle.requestNonPersonalizedAds = 1;
+  }
   const yo = document.currentScript && document.currentScript.src;
   const BASE = yo ? yo.replace(/assets\/js\/cookies\.js.*$/, '') : '/';
   const EN = (document.documentElement.lang || 'es').toLowerCase().startsWith('en');
