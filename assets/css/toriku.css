@@ -37,6 +37,26 @@ a { color: inherit; }
 .boton.hueco { background: none; color: var(--papel); }
 .boton.hueco:hover { background: var(--papel); color: var(--negro); border-color: var(--papel); }
 .nav .solo-movil { display: none; }
+/* desplegable «Games» */
+.juegos { position: relative; font-size: 14px; }
+.juegos summary { display: flex; align-items: center; gap: 7px; list-style: none; cursor: pointer; color: var(--papel-2); }
+.juegos summary::-webkit-details-marker { display: none; }
+.juegos summary::after { content: ''; width: 6px; height: 6px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.juegos[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.juegos summary:hover, .juegos[open] summary { color: var(--papel); }
+.juegos summary:focus-visible { outline: 1px solid var(--papel); outline-offset: 4px; }
+.juegos-lista { position: absolute; top: calc(100% + 14px); left: -16px; min-width: 150px; padding: 6px 0; background: var(--negro-2); border: 1px solid var(--linea-2); }
+.juegos-lista a { display: block; padding: 10px 16px; }
+.juegos-lista a:hover { background: var(--negro-3); }
+@media (min-width: 721px) and (max-width: 1040px) { /* tableta: con «Games» la fila ya no cabe a tamaño completo */
+  .cabecera .envoltura { gap: 14px; } .cabecera .nav { gap: 14px; }
+  .cabecera .logo { font-size: 0; gap: 0; flex: none; } .cabecera .idiomas { flex: none; }
+  .cabecera .boton { padding: 12px 10px; font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
+}
+@media (min-width: 721px) and (max-width: 800px) {
+  .cabecera .envoltura { gap: 10px; } .cabecera .nav { gap: 10px; } .cabecera .nav a, .cabecera .juegos { font-size: 13px; }
+  .cabecera .bolsa-boton .txt { display: none; }
+}
 .empuje { margin-left: auto; }
 .menu { display: none; margin-left: auto; background: none; border: 0; color: var(--papel); width: 40px; height: 40px; padding: 0; position: relative; cursor: pointer; }
 /* icono ☰ sin palabra ni recuadro (2026-11-16); se vuelve ✕ con el menú abierto */
@@ -229,6 +249,10 @@ fieldset.campo { border: 0; margin: 0 0 22px; padding: 0; }
   .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--negro); border-bottom: 1px solid var(--linea); }
   .nav a { padding: 16px var(--gutter); border-top: 1px solid var(--linea); }
   body.menu-abierto .nav { display: flex; }
+  .juegos { border-top: 1px solid var(--linea); }
+  .juegos summary { padding: 16px var(--gutter); }
+  .juegos-lista { position: static; padding: 0; border: 0; }
+  .juegos-lista a { padding-left: calc(var(--gutter) + 18px); }
   .menu { display: inline-block; flex: none; }
   .nav .solo-movil { display: block; color: var(--rojo); }
   .cabecera .boton { display: none; }

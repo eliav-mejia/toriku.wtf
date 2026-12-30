@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Noir Walk · Toriku</title>
+  <meta name="description" content="Walk through 1940s New York at night, drawn in pen and ink. A three.js game by Toriku.">
+  <meta name="theme-color" content="#0b0a0c">
+  <meta property="og:title" content="Noir Walk · Toriku">
+  <meta property="og:description" content="Walk through 1940s New York at night, drawn in pen and ink.">
+  <meta property="og:image" content="https://toriku.wtf/games/noir-walk/share.jpg">
+  <meta property="og:url" content="https://toriku.wtf/games/noir-walk/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="Noir Walk"></canvas>
+  <div id="ouch"></div>
+  <div id="bubbles" aria-live="polite"></div>
+  <button id="take" type="button"><i></i><b id="key"></b></button>
+  <div id="stick"><i id="knob"></i></div>
+  <main id="title">
+    <h1 aria-label="Noir Walk"><svg viewBox="0 0 430 236" aria-hidden="true"><path d="M0 128V8h32l36 62V8h30v120H68L31 65v63zM112 68q0-64 52-64t52 64-52 64-52-64zm33 0q0 34 19 34t19-34-19-34-19 34zM230 8h33v120h-33zM278 128V8h56q40 0 40 38 0 25-20 33l26 49h-36l-21-43h-12v43zm33-68h18q13 0 13-13t-13-12h-18z"/><path d="M0 150h20l9 44 11-44h16l11 44 9-44h20L76 226H57L48 192l-9 34H20zM112 150h24l27 76h-22l-4-13h-26l-4 13H85zm12 24-7 23h14zM174 150h21v57h32v19h-53zM238 150h21v29l24-29h25l-28 32 31 44h-26l-19-29-7 8v21h-21z"/></svg></h1>
+    <button id="start" type="button" disabled>…</button>
+  </main>
+  <p id="help"></p>
+  <div id="moves">
+    <button id="hit" type="button"><svg viewBox="0 0 24 24"><path d="M3.500 20.500 8 16M7 15 15.500 4.500q2.500-2 4.300-.300t-.300 4.300L9 17zM4 5l2.500 2.500M9.500 2.500l.500 3M2 10.500l3 .500"/></svg></button>
+    <button id="dive" type="button"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.500-5.400M17 2v5h-5"/><circle cx="12" cy="12" r="2"/></svg></button>
+    <button id="jump" type="button"><svg viewBox="0 0 24 24"><path d="M12 18V5M6 11l6-6 6 6M5 21h14"/></svg></button>
+  </div>
+  <div id="health" role="status"><span id="hpname"></span><i><b id="hpbar"></b></i></div>
+  <p id="wanted" role="status"></p>
+  <p id="message" role="status"></p>
+  <nav id="tools">
+    <button id="items" type="button"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18M12 12v3"/></svg></button>
+    <button id="sound" type="button"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.500 8.500 0 0 1 0 12"/><path class="cross" d="M16.500 9.500l5 5m0-5l-5 5"/></svg></button>
+    <button id="full" type="button"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </nav>
+  <section id="menu" hidden role="dialog" aria-labelledby="mtitle"><div class="sheet">
+    <header><h2 id="mtitle"></h2><button id="mclose" type="button"></button></header>
+    <div class="cols"><div><h3 id="wtitle"></h3><div id="weapons"></div></div><div><h3><span id="ntitle"></span> <small id="ncount"></small></h3><div id="notes"></div></div></div>
+    <footer><button id="again" type="button"></button><div id="ask" hidden><span id="sure"></span><button id="yes" type="button"></button><button id="no" type="button"></button></div></footer>
+  </div></section>
+  <section id="note" hidden role="dialog" aria-labelledby="nname"><div class="paper"><h2 id="nname"></h2><p id="ntext"></p><small id="nnum"></small><button id="nclose" type="button"></button></div></section>
+  <noscript>This game needs JavaScript.</noscript>
+  <script src="game.js"></script>
+</body>
+</html>
